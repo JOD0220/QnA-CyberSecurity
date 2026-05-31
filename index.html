@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Interview Reference</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =========================================
+     HERO
+     ========================================= -->
+<div class="hero">
+  <p class="hero-label">// Security Interview Reference</p>
+  <h1>SECURITY<br><span>QNA</span></h1>
+  <p class="hero-sub">Definition · Impact · Mitigation — Every Topic Covered</p>
+</div>
+
+<!-- =========================================
+     STICKY CONTROLS
+     ========================================= -->
+<div class="controls">
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Search any topic..." oninput="filterCards()">
+  </div>
+  <div class="filter-btns">
+    <button class="fbtn active"  onclick="filterCat('all', this)">All</button>
+    <button class="fbtn"         onclick="filterCat('net', this)">Network</button>
+    <button class="fbtn"         onclick="filterCat('web', this)">Web</button>
+    <button class="fbtn"         onclick="filterCat('api', this)">API</button>
+    <button class="fbtn"         onclick="filterCat('mob', this)">Mobile</button>
+    <button class="fbtn"         onclick="filterCat('thk', this)">Thick Client</button>
+  </div>
+</div>
+
+<!-- =========================================
+     MAIN CONTENT
+     ========================================= -->
+<div class="container">
+
+  <!-- ─── 01 · NETWORK ─── -->
+  <div class="section" data-cat="net">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-info">
+        <h2>🌐 Network Security</h2>
+        <p>Foundations, protocols, scanning techniques</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card" data-cat="net">
+        <div class="card-head">
+          <span class="card-icon">🔷</span>
+          <span class="card-title">OSI Layers (7)</span>
+          <span class="badge badge-net">NET</span>
+        </div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">7-layer model defining how data travels across a network — Physical → Data Link → Network → Transport → Session → Presentation → Application</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Helps pinpoint which layer an attack targets (e.g. ARP spoofing = Layer 2, DoS = Layer 4, XSS = Layer 7)</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Layer-specific controls: encryption (L6), firewalls (L3/4), WAF (L7), MAC filtering (L2)</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="net">
+        <div class="card-head">
+          <span class="card-icon">🔌</span>
+          <span class="card-title">TCP/IP Layers (4)</span>
+          <span class="badge badge-net">NET</span>
+        </div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Practical 4-layer model: Network Access → Internet → Transport → Application — basis of all internet communication</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Attacks at each layer: MAC spoofing, IP spoofing, TCP hijacking, App-layer exploits</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Layered defense: physical security, IPSec, TLS, application hardening</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="net">
+        <div class="card-head">
+          <span class="card-icon">🖥️</span>
+          <span class="card-title">Pentest Approach (Laptop + Domain)</span>
+          <span class="badge badge-net">NET</span>
+        </div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Black-box pentest starting point — given only a machine and domain, attacker enumerates and exploits from scratch</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Recon → DNS enum → Port scan (Nmap) → Fingerprint → Vuln scan → Exploitation → Privilege escalation → Report</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Minimize attack surface, disable unused ports, patch management, IDS/IPS deployment</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="net">
+        <div class="card-head">
+          <span class="card-icon">🔢</span>
+          <span class="card-title">Port Numbers</span>
+          <span class="badge badge-net">NET</span>
+        </div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">65535 total ports — Well-known (0-1023), Registered (1024-49151), Dynamic (49152-65535)</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val"><code>FTP:21</code> <code>SSH:22</code> <code>DNS:53</code> <code>SMB:445</code> <code>HTTP:80</code> <code>HTTPS:443</code> <code>RDP:3389</code></div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Close unused ports, firewall rules, change default ports, disable SMBv1</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="net">
+        <div class="card-head">
+          <span class="card-icon">🔍</span>
+          <span class="card-title">Closed vs Filtered Port (Nmap)</span>
+          <span class="badge badge-net">NET</span>
+        </div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>Closed</b> = port reachable, no service (RST returned). <b>Filtered</b> = firewall dropping packets, no response</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Filtered ports hide services — attacker can't confirm if service exists. Closed ports confirm host is alive</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Use firewall to filter (not just close) sensitive ports; IDS to detect Nmap scan patterns</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="net">
+        <div class="card-head">
+          <span class="card-icon">🔄</span>
+          <span class="card-title">Reverse Shell vs Bind Shell</span>
+          <span class="badge badge-net">NET</span>
+        </div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>Reverse</b>: victim connects back to attacker (attacker listens). <b>Bind</b>: victim opens port, attacker connects in</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Reverse shell preferred — bypasses victim's inbound firewall since victim initiates outbound connection</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Restrict outbound connections, egress filtering, EDR/behavior detection, network monitoring</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="net">
+        <div class="card-head">
+          <span class="card-icon">🤝</span>
+          <span class="card-title">SSL + TCP Handshake</span>
+          <span class="badge badge-net">NET</span>
+        </div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">TCP: SYN→SYN-ACK→ACK (3-way). SSL/TLS on top: ClientHello→ServerHello→Certificate→KeyExchange→Finished</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">SYN flood DoS exploits TCP handshake; MITM attacks target SSL if cert validation is weak</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">SYN cookies, rate limiting, valid TLS certs, HSTS, certificate pinning</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /section net -->
+
+
+  <!-- ─── 02 · WEB ─── -->
+  <div class="section" data-cat="web">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-info">
+        <h2>🕸️ Web Security</h2>
+        <p>OWASP Top 10 and beyond</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🔐</span><span class="card-title">CIA Triad</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Core security model: <b>Confidentiality</b> (data private), <b>Integrity</b> (data unaltered), <b>Availability</b> (service accessible)</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Data breach = C, Tampering = I, DDoS = A — every attack targets at least one pillar</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Encryption (C), Hashing/checksums (I), Redundancy/DDoS protection (A)</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🧾</span><span class="card-title">Authentication vs Authorization</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>Authn</b> = verify identity (who are you?). <b>Authz</b> = verify permissions (what can you do?). Authn always comes first</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Broken authz = IDOR, privilege escalation, admin page exposure without login</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">MFA, strong session management, RBAC/ABAC, least privilege principle</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">⚡</span><span class="card-title">XSS — Cross-Site Scripting</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Inject malicious JS into web pages viewed by other users. Types: Reflected (non-persistent), Stored (persistent), DOM-based</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Cookie/session theft, credential harvesting, defacement, keylogging, drive-by malware</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Output encoding, CSP headers, HttpOnly cookies, input validation, DOMPurify</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🎭</span><span class="card-title">CSRF — Cross-Site Request Forgery</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Tricks victim's authenticated browser into sending unwanted requests to a target site on attacker's behalf</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Unauthorized actions: transfer funds, change email/password, delete accounts — victim doesn't know</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">CSRF tokens, SameSite=Strict cookies, Referer/Origin header validation, re-auth for sensitive actions</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🌍</span><span class="card-title">SSRF — Server-Side Request Forgery</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Forces server to make requests to internal/external resources — attacker controls the URL the server fetches</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Access internal services, cloud metadata (<code>169.254.169.254</code>), port scanning internal network, RCE</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">URL whitelist, block private IP ranges, disable HTTP redirects, network segmentation</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">💉</span><span class="card-title">SQL Injection</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Malicious SQL injected into input fields — app passes it directly to DB without sanitization</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Auth bypass, data dump, data manipulation, RCE via <code>xp_cmdshell</code>, full DB takeover</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Parameterized queries, ORM, input validation, least-privilege DB user, disable verbose errors</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">📄</span><span class="card-title">XXE — XML External Entity</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Malicious XML with external entity references causes server to read local files or make internal requests</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Local file read (<code>/etc/passwd</code>), SSRF, DoS via billion laughs attack, credential exposure</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Disable external entities in XML parser, use JSON instead of XML, whitelist input</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🔓</span><span class="card-title">IDOR — Insecure Direct Object Reference</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">App exposes internal object references (IDs) without access control check — user modifies ID to access others' data</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Unauthorized access to other users' profiles, orders, documents, PII, medical records</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Server-side access control on every request, use indirect references (UUIDs), IDOR testing in SDLC</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🍪</span><span class="card-title">Cookie Attributes</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Cookie security flags: <code>HttpOnly</code> (no JS access), <code>Secure</code> (HTTPS only), <code>SameSite</code> (CSRF protection), Domain, Path, Expires</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Missing HttpOnly = XSS steals cookie; Missing Secure = sent over HTTP; Missing SameSite = CSRF possible</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Set all security flags, short expiry, regenerate session on login/privilege change</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">📁</span><span class="card-title">LFI vs RFI</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>LFI</b> = include local server files (<code>../etc/passwd</code>). <b>RFI</b> = include remote attacker-hosted file (<code>http://evil.com/shell.php</code>)</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">LFI = credential/config file leaks; RFI = direct RCE by loading attacker's malicious script</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Whitelist file paths, disable <code>allow_url_include</code>, avoid user-controlled file paths</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🌐</span><span class="card-title">CORS &amp; Misconfigurations</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Mechanism allowing cross-origin requests — misconfigured <code>Access-Control-Allow-Origin: *</code> with credentials leaks data</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Attacker's site reads victim's authenticated API responses — account takeover, data theft</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Strict origin whitelist, never reflect Origin header blindly, avoid wildcard with credentials</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">📦</span><span class="card-title">Insecure Deserialization</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Untrusted serialized objects deserialized by app — attacker crafts malicious payload to manipulate object state</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">RCE, privilege escalation, auth bypass, object injection, replay attacks</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Integrity checks (HMAC), avoid deserializing untrusted data, use safe formats (JSON), input validation</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🔑</span><span class="card-title">JWT Attacks</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">JSON Web Token — stateless auth token. Attacks: <code>alg:none</code>, RS256→HS256 confusion, weak secret brute force, kid injection</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Forge tokens → access any account, bypass auth, escalate privileges, impersonate admin</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Validate alg server-side, strong secret, short expiry, rotate keys, use RS256 asymmetric</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🧨</span><span class="card-title">SSTI — Server-Side Template Injection</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">User input directly concatenated into template string — template engine evaluates it as code. Test: <code>{{7*7}}</code> = 49</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">RCE, file read, server takeover — more critical than XSS as it runs server-side</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Never pass user input as template string, use sandboxed template engines, input validation</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🖼️</span><span class="card-title">Clickjacking &amp; Tapjacking</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Invisible iframe overlaid on legitimate page tricks user into clicking hidden elements. Tapjacking = mobile version</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Unauthorized clicks — transfer money, change settings, like/share, enable camera/mic</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val"><code>X-Frame-Options: DENY</code>, CSP <code>frame-ancestors 'none'</code>, frame-busting JS</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🌊</span><span class="card-title">HTTP Request Smuggling</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Exploit ambiguity between front-end and back-end servers parsing <code>Content-Length</code> vs <code>Transfer-Encoding</code> headers</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Bypass security controls, poison next user's request, cache poisoning, credential capture, XSS</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Normalize ambiguous requests at front-end, use HTTP/2 end-to-end, disable TE if unused</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🏎️</span><span class="card-title">Race Condition</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Multiple simultaneous requests exploit timing gap in server logic — check-then-act window abused</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Double withdrawal, coupon reuse, multiple account creation, ballot stuffing, overdraft</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Atomic DB operations, mutex/locks, idempotency tokens, rate limiting per user</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">☠️</span><span class="card-title">Web Cache Poisoning vs Deception</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>Poisoning</b>: store malicious response in cache served to others. <b>Deception</b>: trick cache into storing victim's private data</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Mass XSS delivery, credential theft, session hijacking, serving malware to all cached users</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Cache-Control headers, vary on sensitive headers, don't cache user-specific responses</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🔤</span><span class="card-title">Encoding vs Encryption vs Hashing</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>Encoding</b>: reversible no key (Base64). <b>Encryption</b>: reversible with key (AES/RSA). <b>Hashing</b>: one-way no key (SHA256/bcrypt)</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Using encoding/encryption for passwords = reversible = catastrophic; hashing passwords is mandatory</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Hash passwords with bcrypt/argon2, encrypt sensitive data at rest, never encode secrets</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🔒</span><span class="card-title">Symmetric vs Asymmetric Encryption</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>Symmetric</b>: same key encrypt/decrypt (AES — fast). <b>Asymmetric</b>: public encrypt, private decrypt (RSA — secure key exchange)</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Symmetric key distribution problem — if key leaked, all data exposed. Asymmetric solves this</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Use AES-256 for data, RSA/ECC for key exchange, rotate keys regularly, HSM for key storage</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">🗄️</span><span class="card-title">Second Order SQLi</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Payload stored safely in DB, triggers later when retrieved and used unsafely in another query</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Hard to detect by scanners, bypasses first-request WAF/sanitization, leads to full SQLi impact</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Parameterize ALL queries including those reading from DB, not just initial input queries</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="web">
+        <div class="card-head"><span class="card-icon">📂</span><span class="card-title">Directory Listing</span><span class="badge badge-web">WEB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Web server exposes directory contents when no index file exists — attacker browses server files freely</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Config files, backup files, source code, credentials, internal paths exposed</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val"><code>Options -Indexes</code> in Apache, ensure index files exist, restrict directory access via config</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /section web -->
+
+
+  <!-- ─── 03 · API ─── -->
+  <div class="section" data-cat="api">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-info">
+        <h2>🔌 API Security</h2>
+        <p>REST, authentication, OWASP API Top 10</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card" data-cat="api">
+        <div class="card-head"><span class="card-icon">⚖️</span><span class="card-title">REST vs SOAP</span><span class="badge badge-api">API</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>REST</b>: lightweight, JSON, stateless, HTTP-based. <b>SOAP</b>: XML, strict protocol, WS-Security, verbose — REST is widely preferred</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">REST APIs more common = larger attack surface; SOAP's XML = XXE risk; both need auth/authz testing</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">API keys, OAuth2, rate limiting, input validation, TLS on all endpoints</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="api">
+        <div class="card-head"><span class="card-icon">🧩</span><span class="card-title">BOLA — Broken Object Level Auth</span><span class="badge badge-api">API</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">API returns object data based on ID without checking if caller owns/can access that object — API-level IDOR</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Access any user's data by changing object ID in request — PII leak, data breach, account takeover</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Server-side ownership check on every API call, use UUIDs over sequential IDs, access control testing</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="api">
+        <div class="card-head"><span class="card-icon">🛡️</span><span class="card-title">BFLA — Broken Function Level Auth</span><span class="badge badge-api">API</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Low-privilege user can call admin-level API functions because function-level auth is missing or misconfigured</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Delete users, access admin features, modify other accounts, elevate own privileges</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Role-based function access, deny by default, test all endpoints with low-privilege tokens</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="api">
+        <div class="card-head"><span class="card-icon">📦</span><span class="card-title">Mass Assignment</span><span class="badge badge-api">API</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">API auto-binds request body fields to object properties — attacker sends hidden fields like <code>isAdmin:true</code></div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Privilege escalation, bypass payment, modify read-only fields, account takeover</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Whitelist allowed fields explicitly, use DTOs, never auto-bind request body to internal models</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="api">
+        <div class="card-head"><span class="card-icon">🚦</span><span class="card-title">Rate Limiting</span><span class="badge badge-api">API</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Restricts number of API requests per time window per user/IP — prevents abuse and DoS</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Missing = brute force OTPs/passwords, credential stuffing, DoS, resource exhaustion, data scraping</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Per-user + per-IP limits, exponential backoff, CAPTCHA after threshold, 429 responses</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="api">
+        <div class="card-head"><span class="card-icon">🚪</span><span class="card-title">API Gateway</span><span class="badge badge-api">API</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Single entry point managing auth, rate limiting, routing, logging, SSL termination for all backend API services</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Misconfigured gateway = internal APIs exposed; bypass via direct backend access if not protected</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Block direct backend access, enforce auth at gateway, log all requests, WAF integration</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="api">
+        <div class="card-head"><span class="card-icon">🔗</span><span class="card-title">OAuth &amp; OpenID Connect</span><span class="badge badge-api">API</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>OAuth2</b>: authorization framework (delegate access). <b>OIDC</b>: authentication layer on top of OAuth2 for identity verification</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Misconfigs: open redirects, token leakage, CSRF in auth flow, state param missing, scope escalation</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Validate redirect URIs strictly, use state parameter, short-lived tokens, PKCE for public clients</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /section api -->
+
+
+  <!-- ─── 04 · MOBILE ─── -->
+  <div class="section" data-cat="mob">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-info">
+        <h2>📱 Mobile Security</h2>
+        <p>Android, iOS, reverse engineering</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card" data-cat="mob">
+        <div class="card-head"><span class="card-icon">📌</span><span class="card-title">SSL Pinning</span><span class="badge badge-mob">MOB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">App hardcodes expected server certificate or public key — rejects connection if cert doesn't match, preventing MITM</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Without pinning, attacker installs custom CA and intercepts all HTTPS traffic via proxy (Burp)</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Implement pinning (prefer public key pinning), Frida/Magisk detection, certificate transparency logs</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="mob">
+        <div class="card-head"><span class="card-icon">🤖</span><span class="card-title">Android Components</span><span class="badge badge-mob">MOB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>Activity</b> (UI screen), <b>Service</b> (background task), <b>BroadcastReceiver</b> (system events), <b>ContentProvider</b> (data sharing)</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Exported components accessible to any app — can be abused to launch activities, steal data, inject broadcasts</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Set <code>exported=false</code>, use permissions on components, validate all intent data, test with drozer</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="mob">
+        <div class="card-head"><span class="card-icon">🌿</span><span class="card-title">Frida vs Magisk (SSL Bypass)</span><span class="badge badge-mob">MOB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val"><b>Frida</b>: dynamic JS injection hooks SSL methods at runtime. <b>Magisk</b>: system-level root + modules (TrustMeAlready) patch trust store</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Both bypass SSL pinning to enable traffic interception — Frida = no root needed in some cases</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Root/Frida detection, integrity checks, tamper detection, obfuscation, jailbreak detection</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="mob">
+        <div class="card-head"><span class="card-icon">📊</span><span class="card-title">Static Analysis Findings (Mobile)</span><span class="badge badge-mob">MOB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Decompile APK/IPA and inspect source — find hardcoded secrets, insecure storage, weak crypto, exported components</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">API keys, credentials, internal URLs, encryption keys exposed in decompiled code</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Code obfuscation (ProGuard/R8), secrets in secure storage (Keystore/Keychain), no hardcoded creds</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="mob">
+        <div class="card-head"><span class="card-icon">⚠️</span><span class="card-title">Rooted Device Risks</span><span class="badge badge-mob">MOB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Rooted/jailbroken device bypasses OS security model — all app sandboxes, SELinux, file permissions removed</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">App data readable by other apps, cert store modifiable, keystore extractable, malware has full access</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Root/jailbreak detection (SafetyNet/Play Integrity), deny app functionality on rooted devices</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="mob">
+        <div class="card-head"><span class="card-icon">🔗</span><span class="card-title">Deep Links</span><span class="badge badge-mob">MOB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Custom URL scheme (<code>myapp://profile/123</code>) or App Links that directly open specific app screens</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Intent hijacking, open redirect, parameter injection via URL, bypass auth flows</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Validate all deep link parameters, use App Links (HTTPS) over custom schemes, restrict exported activities</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="mob">
+        <div class="card-head"><span class="card-icon">🌐</span><span class="card-title">WebView Issues</span><span class="badge badge-mob">MOB</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Embedded browser in app — <code>addJavascriptInterface</code> + JS enabled allows XSS to bridge to native code (RCE)</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">XSS → RCE via JS bridge, LFI via <code>setAllowFileAccess</code>, data theft, remote code execution</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Disable JS if not needed, remove JS interfaces, disable file access, validate URLs loaded</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /section mob -->
+
+
+  <!-- ─── 05 · THICK CLIENT ─── -->
+  <div class="section" data-cat="thk">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-info">
+        <h2>💻 Thick Client Security</h2>
+        <p>Desktop apps, DLL hijacking, dynamic analysis</p>
+      </div>
+    </div>
+    <div class="cards">
+
+      <div class="card" data-cat="thk">
+        <div class="card-head"><span class="card-icon">🔬</span><span class="card-title">Static Analysis</span><span class="badge badge-thk">THICK</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Decompile binary without executing it — use dnSpy/ILSpy (.NET) or jadx (Java) to inspect source code</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Hardcoded credentials, API keys, internal endpoints, weak crypto implementations, insecure protocols</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Code obfuscation, no hardcoded secrets, use secure config management, binary integrity checks</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="thk">
+        <div class="card-head"><span class="card-icon">🏃</span><span class="card-title">Dynamic Analysis</span><span class="badge badge-thk">THICK</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">Test app while running — proxy traffic (Burp), monitor processes (ProcMon), capture network (Wireshark), hook functions (Frida)</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Runtime secrets, unencrypted traffic, registry/file writes, inter-process communication flaws</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Certificate pinning, encrypt all traffic, runtime integrity checks, anti-debugging measures</div></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="thk">
+        <div class="card-head"><span class="card-icon">📚</span><span class="card-title">DLL Hijacking</span><span class="badge badge-thk">THICK</span></div>
+        <div class="card-body">
+          <div class="row"><div class="row-label def">DEF</div><div class="row-val">App loads DLL from insecure/writable path — attacker places malicious DLL with same name for code execution</div></div>
+          <div class="row"><div class="row-label imp">IMP</div><div class="row-val">Privilege escalation, persistence, RCE in context of the vulnerable application</div></div>
+          <div class="row"><div class="row-label mit">MIT</div><div class="row-val">Use absolute DLL paths, restrict write permissions on app directories, code signing verification</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /section thk -->
+
+</div><!-- /container -->
+
+<!-- No results message -->
+<div class="no-results" id="noResults">// No matching topics found</div>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
